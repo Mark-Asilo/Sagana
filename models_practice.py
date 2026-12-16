@@ -43,11 +43,14 @@ class IrrigationSchedule:
         }
 
 
-# 3. Create three objects in a list based on SAGANA pilot site & members
+# 3. Create six objects in a list based on SAGANA pilot site & members
 schedules = [
     IrrigationSchedule("Asilo", "Zone 3", "Palay", 3.0, "Solar", 2.0),
     IrrigationSchedule("Crisologo", "Zone 4", "Mais", 6.0, "Wind", 0.0),   # Invalid: exceeds 4-hour fair-turn limit
     IrrigationSchedule("Ruzgal", "Zone 3", "Palay", 2.5, "Solar", 15.0),   # Invalid: heavy rain forecast (>= 10mm)
+    IrrigationSchedule("Siochi", "Zone 4", "Mais", 4.0, "Wind", 5.0),      # Valid: exactly at the 4-hour limit
+    IrrigationSchedule("Su", "Zone 5", "Palay", 2.0, "Solar", 0.0),
+    IrrigationSchedule("Tania", "Zone 5", "Mais", 5.0, "Solar", 12.0),     # Invalid: over 4 hours and heavy rain
 ]
 
 # Loop over the list and print each with an f-string and as a dictionary
@@ -71,3 +74,23 @@ print(
     f"{invalid_sched.pump_hours}h, rain={invalid_sched.rain_forecast_mm}mm): "
     f"Approved? {invalid_sched.can_irrigate()}"
 )
+
+
+# 5. Search and filter: return only the schedules that match a condition
+# `condition` is a function that takes one schedule and returns True or False
+def filter_schedules(schedules, condition):
+    return [sched for sched in schedules if condition(sched)]
+
+
+print("\n=== SAGANA SEARCH AND FILTER ===")
+searches = {
+    "Zone 3 schedules": lambda s: s.zone == "Zone 3",
+    "Approved schedules": lambda s: s.can_irrigate(),
+    "Farmer name contains 'cris'": lambda s: "cris" in s.farmer.lower(),
+    "Zone 6 schedules (no match)": lambda s: s.zone == "Zone 6",
+}
+for label, condition in searches.items():
+    matches = filter_schedules(schedules, condition)
+    print(f"{label}: {len(matches)} found")
+    for sched in matches:
+        print(f"  - {sched}")
