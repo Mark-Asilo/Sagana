@@ -25,5 +25,8 @@ def weather_forecast(request):
         "Weather forecast - live weather data is not connected yet."
     )
 
+def dashboard(request):
+    return HttpResponse("Dashboard - overview of plots, irrigation, and energy use.")
+
 def detail(request, item_id):
     return HttpResponse(f"Item number {item_id}")
