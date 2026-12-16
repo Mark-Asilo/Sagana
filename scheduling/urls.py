@@ -11,4 +11,5 @@ urlpatterns = [
     path('contact/', views.contact, name='contact'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('energy/', views.energy, name='energy'),
+    path('sharing/', views.pump_sharing, name='pump-sharing'),
 ]
