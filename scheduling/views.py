@@ -1,0 +1,14 @@
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse(
+        "SAGANA Scheduling - tells farmers when to irrigate and when to run "
+        "their pumps, based on the weather forecast and the energy available."
+    )
+
+def about(request):
+    return HttpResponse(
+        "About SAGANA - scheduling is the core of the app. Sharing, the plot map, "
+        "and the dashboard all support it by helping farmers plan irrigation "
+        "and pump use around the weather and available energy."
+    )
