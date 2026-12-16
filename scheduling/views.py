@@ -30,3 +30,14 @@ def dashboard(request):
 
 def detail(request, item_id):
     return HttpResponse(f"Item number {item_id}")
+
+    def energy(request):
+    return HttpResponse(
+        "Energy availability - shows pump power status and available energy windows."
+    )
+
+
+def contact(request):
+    return HttpResponse(
+        "Contact SAGANA - reach out to the team for support and inquiries."
+    )
