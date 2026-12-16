@@ -13,3 +13,21 @@ class ItemActionViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Item number 42')
+
+
+class IrrigationScheduleViewTests(TestCase):
+    def test_schedule_page_describes_sagana_scheduling(self):
+        response = self.client.get('/schedule/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Irrigation schedule')
+        self.assertContains(response, 'weather forecast and available energy')
+
+
+class WeatherForecastViewTests(TestCase):
+    def test_weather_page_reports_forecast_data_is_not_connected(self):
+        response = self.client.get('/weather/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Weather forecast')
+        self.assertContains(response, 'live weather data is not connected yet')

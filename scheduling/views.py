@@ -13,5 +13,17 @@ def about(request):
         "and pump use around the weather and available energy."
         
     )
+
+def irrigation_schedule(request):
+    return HttpResponse(
+        "Irrigation schedule - this page will show irrigation and pump timing "
+        "based on the weather forecast and available energy."
+    )
+
+def weather_forecast(request):
+    return HttpResponse(
+        "Weather forecast - live weather data is not connected yet."
+    )
+
 def detail(request, item_id):
     return HttpResponse(f"Item number {item_id}")
