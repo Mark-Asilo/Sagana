@@ -71,3 +71,23 @@ print(
     f"{invalid_sched.pump_hours}h, rain={invalid_sched.rain_forecast_mm}mm): "
     f"Approved? {invalid_sched.can_irrigate()}"
 )
+
+
+# 5. Search and filter: return only the schedules that match a condition
+# `condition` is a function that takes one schedule and returns True or False
+def filter_schedules(schedules, condition):
+    return [sched for sched in schedules if condition(sched)]
+
+
+print("\n=== SAGANA SEARCH AND FILTER ===")
+searches = {
+    "Zone 3 schedules": lambda s: s.zone == "Zone 3",
+    "Approved schedules": lambda s: s.can_irrigate(),
+    "Farmer name contains 'cris'": lambda s: "cris" in s.farmer.lower(),
+    "Zone 5 schedules (no match)": lambda s: s.zone == "Zone 5",
+}
+for label, condition in searches.items():
+    matches = filter_schedules(schedules, condition)
+    print(f"{label}: {len(matches)} found")
+    for sched in matches:
+        print(f"  - {sched}")
