@@ -11,4 +11,7 @@ def about(request):
         "About SAGANA - scheduling is the core of the app. Sharing, the plot map, "
         "and the dashboard all support it by helping farmers plan irrigation "
         "and pump use around the weather and available energy."
+        
     )
+def detail(request, item_id):
+    return HttpResponse(f"Item number {item_id}")
