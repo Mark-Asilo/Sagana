@@ -7,10 +7,6 @@ urlpatterns = [
     path('schedule/', views.irrigation_schedule, name='irrigation-schedule'),
     path('weather/', views.weather_forecast, name='weather-forecast'),
     path('items/<int:item_id>/', views.detail, name='detail'),
-<<<<<<< HEAD
     path('contact/', views.contact, name='contact'),
+    path('dashboard/', views.dashboard, name='dashboard'),
 ]
-=======
-    path('items/<int:item_id>/<str:action>/', views.item_action, name='item-action'),
-]
->>>>>>> 408f337 (I added new url/paths item with action for challenge task)
