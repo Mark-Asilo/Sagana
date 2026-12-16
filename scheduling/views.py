@@ -15,17 +15,3 @@ def about(request):
     )
 def detail(request, item_id):
     return HttpResponse(f"Item number {item_id}")
-
-def contact(request):
-    members = [
-        ("Asilo, Mark Daniel O.", "mmdasilo@tip.edu.ph"),
-        ("Crisologo, Angellana P.", "macrisologo@tip.edu.ph"),
-        ("Ruzgal, Francis Aaron R.", "mfaruzgal@tip.edu.ph"),
-        ("Siochi, One Khyle V.", "moksiochi@tip.edu.ph"),
-        ("Su, Alfred G.", "masu@tip.edu.ph"),
-        ("Tania, Justin Jeremy C.", "mjjtania@tip.edu.ph"),
-    ]
-    items = "".join(f"<li>{name} - {email}</li>" for name, email in members)
-    return HttpResponse(
-        f"<h1>Contact SAGANA</h1><p>CIT 511-IT32S3 project group:</p><ul>{items}</ul>"
-    )
